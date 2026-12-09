@@ -29,10 +29,10 @@ const productVideo = (i: number): string =>
 
 const names = [
   "CP", "Teens And Pets", "Young teens 9-17", "Babies 0-5", "SISTER AND BRO",
-  "MOM AND SON", "BLACK CP", "TEENS JAPANESE 7-17", "FU", "Rape",
-  "SNAPGOD", "DARKZADIE", "IVANKA AND BRO", "IZZY AND BROTHER", "BLACKMAIL",
-  "HIGH SCHOOL YOUNG", "ANXIOUS PANDA", "OMEGLE", "MONKEY APP", "SAVANNAH",
-  "GAY PORN", "FATHER AND SON", "TEENS LATINA", "LIZZY", "GROUP VIP",
+  "MOM AND SON", "FootJOb", "TEENS JAPANESE 7-17", "FATHER AND DAUGHTER", "RAPE",
+  "SNAPGOD", "DARKZADIE", "IZZY/IVANKA AND BRO", "", "BANANA GIRLS",
+  "HIGH SCHOOL YOUNG", "ANXIOUS PANDA", "Young Boys", "MONKEY APP", "AYUMI",
+  "GAY PORN", "FATHER AND SON", "LIZZY", "GROUP VIP/cp/gay/teen", "ALL CONTENT FULL ACESS",
 ];
 
 const prices = [
