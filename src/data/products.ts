@@ -28,17 +28,17 @@ const productVideo = (i: number): string =>
   i >= 1 && i <= 24 ? `/videos/p${i}.mp4` : "";
 
 const names = [
-  "CP", "Teens And Pets", "Young teens 9-17", "Babies 0-5", "SISTER AND BRO",
+  "CP-CLICK ON THE VIDEO TO SEE ALL", "Teens And Pets", "Young teens 9-17", "Babies 0-5", "SISTER AND BRO",
   "MOM AND SON", "FootJOb", "TEENS JAPANESE 7-17", "FATHER AND DAUGHTER", "RAPE",
-  "SNAPGOD", "DARKZADIE", "IZZY/IVANKA AND BRO", "", "BANANA GIRLS",
-  "HIGH SCHOOL YOUNG", "ANXIOUS PANDA", "Young Boys", "MONKEY APP", "AYUMI",
+  "SNAPGOD", "DARKZADIE", "IZZY/IVANKA AND BRO", "Young Boys", "PYT",
+  "HIGH SCHOOL YOUNG", "ANXIOUS PANDA", "OMEGLE/SNAPCHAT", "MONKEY APP", "AYUMI",
   "GAY PORN", "FATHER AND SON", "LIZZY", "GROUP VIP/cp/gay/teen", "ALL CONTENT FULL ACESS",
 ];
 
 const prices = [
-  35.99, 40.99, 49.99, 55.99, 45.99, 40.99, 60.50, 55.99, 49.49, 24.99,
-  50.59, 65.99, 45.99, 50.49, 34.99, 40.99, 39.99, 42.50, 44.99, 45.99,
-  39.99, 45.99, 35.99, 64.99, 79.99,
+  OO.00, 30.00, 35.00, 40.00, 35.00, 30.99, 45.00, 35.00, 40.49, 24.99,
+  50.59, 65.99, 45.99, 50.49, 34.99, 40.99, 39.99, 42.50, 30.00, 25.00,
+  40.00, 35.00, 25.00, 55.00, 100.00,
 ];
 
 const descriptions = names.map((_, i) =>
