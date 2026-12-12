@@ -24,28 +24,93 @@ const covers = Object.keys(coverModules)
 const productVideo = (i: number): string =>
   i >= 1 && i <= 24 ? `/videos/p${i}.mp4` : "";
 
-const baseNames = [
-  "LICK ON THE VID", "Ts", "ung te", "B", "O",
-  "M", "F", "T", "F", "E",
-  "S", "DAR", "I", "Ys", "P",
-  "H SL Y", "A", "Oj", "M", "A",
-  "G", "FAjkfjjfj", "L", "jjfjfly/n", "AESS",
+// Edite os nomes aqui (do 1 ao 40)
+const names: string[] = [
+  "LICK ON THE VID", // 1
+  "Ts", // 2
+  "ung te", // 3
+  "B", // 4
+  "O", // 5
+  "M", // 6
+  "F", // 7
+  "T", // 8
+  "F", // 9
+  "E", // 10
+  "S", // 11
+  "DAR", // 12
+  "I", // 13
+  "Ys", // 14
+  "P", // 15
+  "H SL Y", // 16
+  "A", // 17
+  "Oj", // 18
+  "M", // 19
+  "A", // 20
+  "G", // 21
+  "FAjkfjjfj", // 22
+  "L", // 23
+  "jjfjfly/n", // 24
+  "AESS", // 25
+  "New Pack 26", // 26
+  "New Pack 27", // 27
+  "New Pack 28", // 28
+  "New Pack 29", // 29
+  "New Pack 30", // 30
+  "New Pack 31", // 31
+  "New Pack 32", // 32
+  "New Pack 33", // 33
+  "New Pack 34", // 34
+  "New Pack 35", // 35
+  "New Pack 36", // 36
+  "New Pack 37", // 37
+  "New Pack 38", // 38
+  "New Pack 39", // 39
+  "New Pack 40", // 40
 ];
 
-const basePrices = [
-  45.0, 30.0, 35.0, 40.0, 35.0, 30.99, 45.0, 35.0, 30.0, 35.0,
-  40.0, 25.0, 35.0, 40.0, 45.0, 30.0, 35.0, 35.0, 30.0, 25.0,
-  40.0, 35.0, 25.0, 55.0, 100.0,
+// Edite os preços aqui (mesma ordem do 1 ao 40, em USD)
+const prices: number[] = [
+  45.0, // 1
+  30.0, // 2
+  35.0, // 3
+  40.0, // 4
+  35.0, // 5
+  30.99, // 6
+  45.0, // 7
+  35.0, // 8
+  30.0, // 9
+  35.0, // 10
+  40.0, // 11
+  25.0, // 12
+  35.0, // 13
+  40.0, // 14
+  45.0, // 15
+  30.0, // 16
+  35.0, // 17
+  35.0, // 18
+  30.0, // 19
+  25.0, // 20
+  40.0, // 21
+  35.0, // 22
+  25.0, // 23
+  55.0, // 24
+  100.0, // 25
+  30.0, // 26
+  35.0, // 27
+  40.0, // 28
+  45.0, // 29
+  50.0, // 30
+  30.0, // 31
+  35.0, // 32
+  40.0, // 33
+  45.0, // 34
+  55.0, // 35
+  30.0, // 36
+  35.0, // 37
+  40.0, // 38
+  50.0, // 39
+  90.0, // 40
 ];
-
-const names: string[] = Array.from({ length: 40 }, (_, i) =>
-  baseNames[i] ?? `Collection ${i + 1}`,
-);
-
-const prices: number[] = Array.from(
-  { length: 40 },
-  (_, i) => basePrices[i] ?? basePrices[i % basePrices.length]!,
-);
 
 const descriptions: string[] = names.map((_, i) =>
   i === 0
