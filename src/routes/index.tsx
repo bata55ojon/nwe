@@ -9,6 +9,8 @@ import { useI18n } from "@/i18n";
 import { products } from "@/data/products";
 import hero from "@/assets/hero.jpg";
 
+const SELLER_TELEGRAM_USERNAME = "SEU_USUARIO_TELEGRAM";
+
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
@@ -51,6 +53,14 @@ function Home() {
     () => [...products].sort((a, b) => b.price - a.price).slice(0, 4),
     [],
   );
+
+  const telegramMessage = query.trim()
+    ? `${t("searchPrompt")} ${t("talkToSeller")}: ${query.trim()}`
+    : `${t("searchPrompt")} ${t("talkToSeller")}`;
+
+  const telegramUrl = `https://t.me/${SELLER_TELEGRAM_USERNAME}?text=${encodeURIComponent(
+    telegramMessage,
+  )}`;
 
   return (
     <>
@@ -108,16 +118,30 @@ function Home() {
           </p>
         </div>
 
-        <div className="relative mx-auto mt-8 max-w-md">
-          <Search className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-          <input
-            type="search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder={t("searchPlaceholder")}
-            aria-label={t("searchPlaceholder")}
-            className="glass-panel h-12 w-full rounded-full pl-11 pr-4 text-sm outline-none transition-shadow placeholder:text-muted-foreground focus:shadow-glow focus:ring-1 focus:ring-primary"
-          />
+        <div className="mx-auto mt-8 max-w-md">
+          <div className="relative">
+            <Search className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder={t("searchPlaceholder")}
+              aria-label={t("searchPlaceholder")}
+              className="glass-panel h-12 w-full rounded-full pl-11 pr-4 text-sm outline-none transition-shadow placeholder:text-muted-foreground focus:shadow-glow focus:ring-1 focus:ring-primary"
+            />
+          </div>
+
+          <p className="mt-2.5 text-center text-xs text-muted-foreground sm:text-sm">
+            {t("searchPrompt")}{" "}
+            <a
+              href={telegramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-primary underline underline-offset-4 transition-colors hover:text-primary/80"
+            >
+              {t("talkToSeller")}
+            </a>
+          </p>
         </div>
 
         {filtered.length > 0 ? (
