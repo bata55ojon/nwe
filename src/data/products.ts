@@ -23,8 +23,8 @@ const covers = Object.keys(coverModules)
 
 // Edite os nomes aqui (do 1 ao 40)
 const names: string[] = [
-  "LICK ON THE VID", // 1 (p1 - principal ocupando 2 espaços)
-  "Ts", // 2 (p2 - recebe as subpastas)
+  "LICK ON THE VID", // 1 (p1 - recebe as subpastas)
+  "Ts", // 2 (p2 - fica em cima de p1 no topo)
   "ung te", // 3
   "B", // 4
   "O", // 5
@@ -114,10 +114,10 @@ const productVideo = (i: number): string =>
 
 const descriptions: string[] = names.map((_, i) =>
   i === 0
-    ? "CLICK HERE TO SEE A LIST OF CP"
+    ? "CLICK HERE TO SEE A LIST OF ALL ITEMS"
     : i === 24 || i === 39
       ? "GROUP VIP FULL VIDEO."
-      : "FULL FOLDER",
+      : "A digital collection with organized content and regular updates.",
 );
 
 export const products: Product[] = names.map((name, i) => ({
@@ -143,15 +143,15 @@ const subProductNames = [
   "AhdLL CjkldkPr",
 ];
 
-// Subpastas movidas para o p2 (índice 1)
-products[1]!.subProducts = Array.from({ length: 10 }, (_, i) => ({
-  id: `p2-${i + 1}`,
-  code: `p2-${i + 1}`,
+// Subpastas no p1 (índice 0)
+products[0]!.subProducts = Array.from({ length: 10 }, (_, i) => ({
+  id: `p1-${i + 1}`,
+  code: `p1-${i + 1}`,
   name: subProductNames[i]!,
   price: [30.0, 35.0, 35.0, 40.0, 40.0, 35.0, 30.0, 25.0, 35.0, 80.0][i]!,
-  description: `${subProductNames[i]} — subpasta ${i + 1} de 10 do ${products[1]!.name}.`,
-  video: products[1]!.video,
-  poster: products[1]!.poster,
+  description: `${subProductNames[i]} — subpasta ${i + 1} de 10 do ${products[0]!.name}.`,
+  video: products[0]!.video,
+  poster: products[0]!.poster,
 }));
 
 export const TELEGRAM_USER = "Bestsellr07";
