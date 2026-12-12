@@ -1,15 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useMemo, useState } from "react";
-import { Lock, Zap, Gem, Search } from "lucide-react";
+import { useMemo } from "react";
+import { Lock, Zap, Gem } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ProductCard } from "@/components/site/ProductCard";
 import { useBuy } from "@/components/site/BuyContext";
 import { FeaturesSection, CtaSection } from "@/components/site/sections";
 import { useI18n } from "@/i18n";
-import { products } from "@/data/products";
+import { products, TELEGRAM_USER } from "@/data/products";
 import hero from "@/assets/hero.jpg";
-
-const SELLER_TELEGRAM_USERNAME = "SEU_USUARIO_TELEGRAM";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -36,31 +34,12 @@ const trustIcons = [Lock, Zap, Gem];
 function Home() {
   const buy = useBuy();
   const { t } = useI18n();
-  const [query, setQuery] = useState("");
   const trust = [t("secure"), t("instant"), t("premium")];
 
-  const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    if (!q) return products;
-    return products.filter(
-      (p) =>
-        p.name.toLowerCase().includes(q) ||
-        p.description.toLowerCase().includes(q),
-    );
-  }, [query]);
-
-  const suggestions = useMemo(
-    () => [...products].sort((a, b) => b.price - a.price).slice(0, 4),
-    [],
-  );
-
-  const telegramMessage = query.trim()
-    ? `${t("searchPrompt")} ${t("talkToSeller")}: ${query.trim()}`
-    : `${t("searchPrompt")} ${t("talkToSeller")}`;
-
-  const telegramUrl = `https://t.me/${SELLER_TELEGRAM_USERNAME}?text=${encodeURIComponent(
-    telegramMessage,
-  )}`;
+  const telegramUrl = useMemo(() => {
+    const message = `${t("searchPrompt")} ${t("talkToSeller")}`;
+    return `https://t.me/${TELEGRAM_USER}?text=${encodeURIComponent(message)}`;
+  }, [t]);
 
   return (
     <>
@@ -118,50 +97,23 @@ function Home() {
           </p>
         </div>
 
-        <div className="mx-auto mt-8 max-w-md">
-          <div className="relative">
-            <Search className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-            <input
-              type="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder={t("searchPlaceholder")}
-              aria-label={t("searchPlaceholder")}
-              className="glass-panel h-12 w-full rounded-full pl-11 pr-4 text-sm outline-none transition-shadow placeholder:text-muted-foreground focus:shadow-glow focus:ring-1 focus:ring-primary"
-            />
-          </div>
-
-          <p className="mt-2.5 text-center text-xs text-muted-foreground sm:text-sm">
-            {t("searchPrompt")}{" "}
-            <a
-              href={telegramUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-primary underline underline-offset-4 transition-colors hover:text-primary/80"
-            >
-              {t("talkToSeller")}
-            </a>
-          </p>
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {products.map((p) => (
+            <ProductCard key={p.id} product={p} onBuy={buy} />
+          ))}
         </div>
 
-        {filtered.length > 0 ? (
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {filtered.map((p) => (
-              <ProductCard key={p.id} product={p} onBuy={buy} />
-            ))}
-          </div>
-        ) : (
-          <div className="mt-10">
-            <p className="text-center text-sm text-muted-foreground sm:text-base">
-              {t("noResults")}
-            </p>
-            <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {suggestions.map((p) => (
-                <ProductCard key={p.id} product={p} onBuy={buy} />
-              ))}
-            </div>
-          </div>
-        )}
+        <p className="mt-10 text-center text-sm text-muted-foreground sm:text-base">
+          {t("searchPrompt")}{" "}
+          <a
+            href={telegramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-primary underline underline-offset-4 transition-colors hover:text-primary/80"
+          >
+            {t("talkToSeller")}
+          </a>
+        </p>
       </section>
 
       <FeaturesSection />
