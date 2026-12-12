@@ -1,9 +1,3 @@
-/**
- * HotShop product catalog — 25 generic digital products.
- *
- * Video files are served from public/videos so the app works on Vercel.
- * Put p1.mp4, p2.mp4, ... p24.mp4 in public/videos/.
- */
 export type Product = {
   id: string;
   code: string;
@@ -12,6 +6,9 @@ export type Product = {
   description: string;
   video: string;
   poster: string;
+  badge?: string;
+  category?: string;
+  image?: string;
   subProducts?: Product[];
 };
 
@@ -27,26 +24,35 @@ const covers = Object.keys(coverModules)
 const productVideo = (i: number): string =>
   i >= 1 && i <= 24 ? `/videos/p${i}.mp4` : "";
 
-const names = [
-  "CP-CLICK ON THE VIDEO TO SEE ALL", "Teens And Pets", "Young teens 9-17", "Babies 0-5", "SISTER AND BRO",
-  "MOM AND SON", "FootJOb", "TEENS JAPANESE 7-17", "FATHER AND DAUGHTER", "RAPE",
-  "SNAPGOD", "DARKZADIE", "IZZY/IVANKA AND BRO", "Young Boys", "PYT",
-  "HIGH SCHOOL YOUNG", "ANXIOUS PANDA", "OMEGLE/SNAPCHAT", "MONKEY APP", "AYUMI",
-  "GAY PORN", "FATHER AND SON", "LIZZY", "GROUP VIP/cp/gay/teen", "ALL CONTENT FULL ACESS",
+const baseNames = [
+  "LICK ON THE VID", "Ts", "ung te", "B", "O",
+  "M", "F", "T", "F", "E",
+  "S", "DAR", "I", "Ys", "P",
+  "H SL Y", "A", "Oj", "M", "A",
+  "G", "FAjkfjjfj", "L", "jjfjfly/n", "AESS",
 ];
 
-const prices = [
-  45.00, 30.00, 35.00, 40.00, 35.00, 30.99, 45.00, 35.00, 30.00, 35.00,
-  40.00, 25.00, 35.00, 40.00, 45.00, 30.00, 35.00, 35.00, 30.00, 25.00,
-  40.00, 35.00, 25.00, 55.00, 100.00,
+const basePrices = [
+  45.0, 30.0, 35.0, 40.0, 35.0, 30.99, 45.0, 35.0, 30.0, 35.0,
+  40.0, 25.0, 35.0, 40.0, 45.0, 30.0, 35.0, 35.0, 30.0, 25.0,
+  40.0, 35.0, 25.0, 55.0, 100.0,
 ];
 
-const descriptions = names.map((_, i) =>
+const names: string[] = Array.from({ length: 40 }, (_, i) =>
+  baseNames[i] ?? `Collection ${i + 1}`,
+);
+
+const prices: number[] = Array.from(
+  { length: 40 },
+  (_, i) => basePrices[i] ?? basePrices[i % basePrices.length]!,
+);
+
+const descriptions: string[] = names.map((_, i) =>
   i === 0
-    ? "CLICK HERE TO SEE A LIST O ALL CP"
-    : i === 24
-    ? "GROUP VIP FULL VIDEO."
-    : "A digital collection with organized content and regular updates."
+    ? "CLICK HERE TO SEE A LIST OF ALL ITEMS"
+    : i === 24 || i === 39
+      ? "GROUP VIP FULL VIDEO."
+      : "A digital collection with organized content and regular updates.",
 );
 
 export const products: Product[] = names.map((name, i) => ({
@@ -59,44 +65,32 @@ export const products: Product[] = names.map((name, i) => ({
   poster: covers[i] ?? "",
 }));
 
-// Lista de nomes exclusivos para os subprodutos do primeiro item
 const subProductNames = [
-  "CP — 1",
-  "CP — 2",
-  "CP — 3",
-  "CP — 4",
-  "CP — 5 2026",
-  "CP — Gay",
-  "CP — Lesbian",
-  "CP — Black",
-  "CP — incest",
-  "ALL CP Folder",
+  "Cvggh",
+  "ggC",
+  "j",
+  "C4",
+  "fj",
+  "kf",
+  "sbian",
+  "hdjoflack",
+  "fkkkst",
+  "AhdLL CjkldkPr",
 ];
 
 products[0]!.subProducts = Array.from({ length: 10 }, (_, i) => ({
   id: `p1-${i + 1}`,
   code: `p1-${i + 1}`,
   name: subProductNames[i]!,
-  price: [30.00, 35.00, 35.00, 40.00, 40.00, 35.00, 30.00, 25.00, 35.00, 80.00][i]!,
-  description: `${subProductNames[i]} — item individual ${i + 1} de 10 do Omegle 1.`,
+  price: [30.0, 35.0, 35.0, 40.0, 40.0, 35.0, 30.0, 25.0, 35.0, 80.0][i]!,
+  description: `${subProductNames[i]} — item individual ${i + 1} de 10 do pack principal.`,
   video: products[0]!.video,
   poster: products[0]!.poster,
 }));
-export interface Product {
-  id: string;
-  code: string;
-  name: string;
-  description: string;
-  price: number;
-  badge?: string;
-  category: string;
-  image?: string;
-}
 
 export const TELEGRAM_USER = "Bestsellr07";
 export const TELEGRAM_URL = `https://t.me/${TELEGRAM_USER}`;
 
-// Função que estava faltando e causou o erro:
 export const getProduct = (id: string) => products.find((p) => p.id === id);
 
 export const telegramCheckoutUrl = (
