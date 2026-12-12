@@ -41,16 +41,26 @@ function Home() {
     return `https://t.me/${TELEGRAM_USER}?text=${encodeURIComponent(message)}`;
   }, [t]);
 
-  const featuredProducts = useMemo(() => {
-    const p1 = products.find((p) => p.id === "p1");
+  const topFeaturedProducts = useMemo(() => {
     const p2 = products.find((p) => p.id === "p2");
-    return [p2, p1].filter((item): item is NonNullable<typeof item> =>
+    const p3 = products.find((p) => p.id === "p3");
+    return [p2, p3].filter((item): item is NonNullable<typeof item> =>
       Boolean(item),
     );
   }, []);
 
-  const gridProducts = useMemo(
-    () => products.filter((p) => p.id !== "p1" && p.id !== "p2"),
+  const beforeP1GridProducts = useMemo(
+    () => products.filter((p) => p.id === "p4" || p.id === "p5"),
+    [],
+  );
+
+  const p1Product = useMemo(() => products.find((p) => p.id === "p1"), []);
+
+  const afterP1GridProducts = useMemo(
+    () =>
+      products.filter(
+        (p) => !["p1", "p2", "p3", "p4", "p5"].includes(p.id),
+      ),
     [],
   );
 
@@ -111,13 +121,23 @@ function Home() {
         </div>
 
         <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-5">
-          {featuredProducts.map((p) => (
+          {topFeaturedProducts.map((p) => (
             <div key={p.id} className="col-span-2">
               <ProductCard product={p} onBuy={buy} />
             </div>
           ))}
 
-          {gridProducts.map((p) => (
+          {beforeP1GridProducts.map((p) => (
+            <ProductCard key={p.id} product={p} onBuy={buy} />
+          ))}
+
+          {p1Product && (
+            <div key={p1Product.id} className="col-span-2">
+              <ProductCard product={p1Product} onBuy={buy} />
+            </div>
+          )}
+
+          {afterP1GridProducts.map((p) => (
             <ProductCard key={p.id} product={p} onBuy={buy} />
           ))}
         </div>
