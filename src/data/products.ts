@@ -26,8 +26,8 @@ const productVideo = (i: number): string =>
 
 // Edite os nomes aqui (do 1 ao 40)
 const names: string[] = [
-  "LICK ON THE VID", // 1
-  "Ts", // 2
+  "LICK ON THE VID", // 1 (p1 - principal ocupando 2 espaços)
+  "Ts", // 2 (p2 - recebe as subpastas)
   "ung te", // 3
   "B", // 4
   "O", // 5
@@ -143,14 +143,15 @@ const subProductNames = [
   "AhdLL CjkldkPr",
 ];
 
-products[0]!.subProducts = Array.from({ length: 10 }, (_, i) => ({
-  id: `p1-${i + 1}`,
-  code: `p1-${i + 1}`,
+// Subpastas movidas para o p2 (índice 1)
+products[1]!.subProducts = Array.from({ length: 10 }, (_, i) => ({
+  id: `p2-${i + 1}`,
+  code: `p2-${i + 1}`,
   name: subProductNames[i]!,
   price: [30.0, 35.0, 35.0, 40.0, 40.0, 35.0, 30.0, 25.0, 35.0, 80.0][i]!,
-  description: `${subProductNames[i]} — item individual ${i + 1} de 10 do pack principal.`,
-  video: products[0]!.video,
-  poster: products[0]!.poster,
+  description: `${subProductNames[i]} — subpasta ${i + 1} de 10 do ${products[1]!.name}.`,
+  video: products[1]!.video,
+  poster: products[1]!.poster,
 }));
 
 export const TELEGRAM_USER = "Bestsellr07";
