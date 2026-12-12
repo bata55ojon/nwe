@@ -21,9 +21,6 @@ const covers = Object.keys(coverModules)
   .sort()
   .map((k) => coverModules[k]!);
 
-const productVideo = (i: number): string =>
-  i >= 1 && i <= 24 ? `/videos/p${i}.mp4` : "";
-
 // Edite os nomes aqui (do 1 ao 40)
 const names: string[] = [
   "LICK ON THE VID", // 1 (p1 - principal ocupando 2 espaços)
@@ -112,12 +109,15 @@ const prices: number[] = [
   90.0, // 40
 ];
 
+const productVideo = (i: number): string =>
+  i >= 1 && i <= names.length ? `/videos/p${i}.mp4` : "";
+
 const descriptions: string[] = names.map((_, i) =>
   i === 0
-    ? "CLICK HERE TO SEE A LIST OF ALL ITEMS"
+    ? "CLICK HERE TO SEE A LIST OF CP"
     : i === 24 || i === 39
       ? "GROUP VIP FULL VIDEO."
-      : "A digital collection with organized content and regular updates.",
+      : "FULL FOLDER",
 );
 
 export const products: Product[] = names.map((name, i) => ({
