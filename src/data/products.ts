@@ -54,15 +54,15 @@ const names: string[] = [
   "MONKEY APP", // 29
   "JAPANESE TEENS", // 30
   "PYT CHANNEL", // 31
-  "New Pack 32", // 32
-  "New Pack 33", // 33
-  "New Pack 34", // 34
-  "New Pack 35", // 35
+  "BANANA GIRLS", // 32
+  "AMELIA BLOND", // 33
+  "BLACK TEENS", // 34
+  "BLACKMAIL", // 35
   "New Pack 36", // 36
-  "New Pack 37", // 37
-  "New Pack 38", // 38
-  "New Pack 39", // 39
-  "New Pack 40", // 40
+  "DESIRE GARCIA", // 37
+  "XIMENA TEENS", // 38
+  "RAPE TEENS", // 39
+  "EMMI SELLER", // 40
 ];
 
 // Edite os preços aqui (mesma ordem do 1 ao 40, em USD)
