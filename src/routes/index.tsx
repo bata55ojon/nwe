@@ -98,8 +98,10 @@ function Home() {
         </div>
 
         <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-5">
-          {products.map((p) => (
-            <ProductCard key={p.id} product={p} onBuy={buy} />
+          {products.map((p, index) => (
+            <div key={p.id} className={index === 0 ? "col-span-2" : undefined}>
+              <ProductCard product={p} onBuy={buy} />
+            </div>
           ))}
         </div>
 
