@@ -41,6 +41,19 @@ function Home() {
     return `https://t.me/${TELEGRAM_USER}?text=${encodeURIComponent(message)}`;
   }, [t]);
 
+  const featuredProducts = useMemo(() => {
+    const p1 = products.find((p) => p.id === "p1");
+    const p2 = products.find((p) => p.id === "p2");
+    return [p2, p1].filter((item): item is NonNullable<typeof item> =>
+      Boolean(item),
+    );
+  }, []);
+
+  const gridProducts = useMemo(
+    () => products.filter((p) => p.id !== "p1" && p.id !== "p2"),
+    [],
+  );
+
   return (
     <>
       <section className="relative overflow-hidden">
@@ -98,10 +111,14 @@ function Home() {
         </div>
 
         <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-5">
-          {products.map((p, index) => (
-            <div key={p.id} className={index === 0 ? "col-span-2" : undefined}>
+          {featuredProducts.map((p) => (
+            <div key={p.id} className="col-span-2">
               <ProductCard product={p} onBuy={buy} />
             </div>
+          ))}
+
+          {gridProducts.map((p) => (
+            <ProductCard key={p.id} product={p} onBuy={buy} />
           ))}
         </div>
 
