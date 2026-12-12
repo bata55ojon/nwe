@@ -16,13 +16,13 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Discover HotShop's exclusive collection of 25 premium digital products. Secure checkout, instant access, orders completed on Telegram.",
+          "Discover HotShop's exclusive collection of 40 premium digital products. Secure checkout, instant access, orders completed on Telegram.",
       },
       { property: "og:title", content: "HotShop — Premium Digital Content" },
       {
         property: "og:description",
         content:
-          "Exclusive collection of premium digital products with instant access.",
+          "Exclusive collection of 40 premium digital products with instant access.",
       },
     ],
   }),
@@ -97,7 +97,7 @@ function Home() {
           </p>
         </div>
 
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-5">
           {products.map((p) => (
             <ProductCard key={p.id} product={p} onBuy={buy} />
           ))}
