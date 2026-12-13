@@ -40,7 +40,7 @@ const names: string[] = [
   "YOUNG BOYS", // 15
   "GAY PORN", // 16
   "LESBIAN", // 17
-  "ENGLISH TEENS", // 18
+  "TIGER GIRL", // 18
   "RAPE", // 19
   "GERMAN TEENS", // 20
   "BLOWJOB", // 21
@@ -60,7 +60,7 @@ const names: string[] = [
   "BLACKMAIL", // 35
   "PEDOMOM", // 36
   "DESIRE GARCIA", // 37
-  "XIMENA TEENS", // 38
+  "ENGLISH TEENS", // 38
   "RAPE TEENS", // 39
   "EMMI SELLER", // 40
 ];
