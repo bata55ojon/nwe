@@ -58,7 +58,7 @@ const names: string[] = [
   "AMELIA BLOND", // 33
   "BLACK TEENS", // 34
   "BLACKMAIL", // 35
-  "New Pack 36", // 36
+  "PEDOMOM", // 36
   "DESIRE GARCIA", // 37
   "XIMENA TEENS", // 38
   "RAPE TEENS", // 39
