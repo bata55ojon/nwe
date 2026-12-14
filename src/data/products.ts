@@ -46,7 +46,7 @@ const names: string[] = [
   "BLOWJOB", // 21
   "ANXIOUS PANDA", // 22
   "OMEGLE", // 23
-  "INVANKA AND BRO", // 24
+  "LIZZY & INVANKA AND BRO", // 24
   "NEW STUFF PYT", // 25
   "BABY ASHLEY", // 26
   "DARKZADIE", // 27
