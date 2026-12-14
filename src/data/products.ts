@@ -49,7 +49,7 @@ const names: string[] = [
   "INVANKA AND BRO", // 24
   "NEW STUFF PYT", // 25
   "BABY ASHLEY", // 26
-  "DARKZIDIE", // 27
+  "DARKZADIE", // 27
   "SNAPCHAT", // 28
   "MONKEY APP", // 29
   "JAPANESE TEENS", // 30
