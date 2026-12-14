@@ -23,9 +23,9 @@ const covers = Object.keys(coverModules)
 
 // Edite os nomes aqui (do 1 ao 40)
 const names: string[] = [
-  "CLICK OKKFKKF", // 1 (p1 - recebe as subpastas)
-  "ALL CONTENT", // 2 (p2 - fica em cima de p1 no topo)
-  "GROUP VIP/GAY/CP/TEEN/LESBIAN", // 3
+  "C", // 1 (p1 - recebe as subpastas)
+  "GROUP VIP/GAY/CP/TEEN/LESBIAN", // 2 (p2 - fica em cima de p1 no topo)
+  "ALL CONTENT *10TB* & GROUP VIP", // 3
   "BABIES 0-5", // 4
   "TEENS AND PETS", // 5
   "YOUNG TEENS 9-17", // 6
@@ -49,12 +49,12 @@ const names: string[] = [
   "INVANKA AND BRO", // 24
   "NEW STUFF PYT", // 25
   "BABY ASHLEY", // 26
-  "IZZY ZOO", // 27
+  "DARK", // 27
   "SNAPCHAT", // 28
   "MONKEY APP", // 29
   "JAPANESE TEENS", // 30
   "PYT CHANNEL", // 31
-  "BANANA GIRLS", // 32
+  "", // 32
   "AMELIA BLOND", // 33
   "BLACK TEENS", // 34
   "BLACKMAIL", // 35
