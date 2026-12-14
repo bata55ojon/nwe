@@ -1,4 +1,4 @@
-import { useState, type MouseEvent } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { Play, Square } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { VideoOverlay } from "@/components/site/VideoOverlay";
@@ -18,7 +18,17 @@ export function ProductCard({
   const { formatPrice } = useCurrency();
   const [bundleOpen, setBundleOpen] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
   const hasBundle = (product.subProducts?.length ?? 0) > 0;
+
+  const frameCoverSrc = product.video ? `${product.video}#t=0.5` : "";
+
+  useEffect(() => {
+    if (isPlaying && videoRef.current) {
+      videoRef.current.currentTime = 0;
+      videoRef.current.play().catch(() => {});
+    }
+  }, [isPlaying]);
 
   const handleClick = () => {
     if (hasBundle) setBundleOpen(true);
@@ -36,6 +46,7 @@ export function ProductCard({
       <div className="relative aspect-4/3 w-full overflow-hidden bg-black">
         {isPlaying && product.video ? (
           <video
+            ref={videoRef}
             src={product.video}
             poster={product.poster || undefined}
             autoPlay
@@ -43,7 +54,7 @@ export function ProductCard({
             loop
             playsInline
             preload="metadata"
-            aria-label={`${product.name} cover video`}
+            aria-label={`${product.name} video`}
             className="size-full object-cover"
           />
         ) : (
@@ -53,7 +64,16 @@ export function ProductCard({
             className="relative block size-full overflow-hidden"
             aria-label={`${product.name} — buy`}
           >
-            {product.poster ? (
+            {frameCoverSrc ? (
+              <video
+                src={frameCoverSrc}
+                muted
+                playsInline
+                preload="metadata"
+                aria-label={`${product.name} preview frame`}
+                className="pointer-events-none size-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+            ) : product.poster ? (
               <img
                 src={product.poster}
                 alt={`${product.name} cover`}
@@ -80,13 +100,19 @@ export function ProductCard({
           <button
             type="button"
             onClick={handleTogglePlay}
-            aria-label={isPlaying ? `Stop ${product.name} video` : `Play ${product.name} video`}
-            className="absolute bottom-3 right-3 z-20 flex size-10 items-center justify-center rounded-full bg-black/75 text-white shadow-lg backdrop-blur-sm transition hover:scale-105 hover:bg-black"
+            aria-label={
+              isPlaying ? `Stop ${product.name} video` : `Play ${product.name} video`
+            }
+            className={`z-20 flex items-center justify-center rounded-full bg-black/75 text-white shadow-lg backdrop-blur-sm transition hover:scale-105 hover:bg-black ${
+              isPlaying
+                ? "absolute bottom-3 right-3 size-10"
+                : "absolute left-1/2 top-1/2 size-14 -translate-x-1/2 -translate-y-1/2 bg-primary/90 text-primary-foreground hover:bg-primary sm:size-16"
+            }`}
           >
             {isPlaying ? (
               <Square className="size-4 fill-current" />
             ) : (
-              <Play className="ml-0.5 size-4 fill-current" />
+              <Play className="ml-0.5 size-6 fill-current sm:size-7" />
             )}
           </button>
         )}
