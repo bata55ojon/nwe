@@ -154,7 +154,7 @@ products[0]!.subProducts = Array.from({ length: 10 }, (_, i) => ({
   poster: products[0]!.poster,
 }));
 
-export const TELEGRAM_USER = "Bestsellr07";
+export const TELEGRAM_USER = "tentacao_vip";
 export const TELEGRAM_URL = `https://t.me/${TELEGRAM_USER}`;
 
 export const getProduct = (id: string) => products.find((p) => p.id === id);
