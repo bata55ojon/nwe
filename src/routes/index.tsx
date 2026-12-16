@@ -160,3 +160,7 @@ function Home() {
       </section>
 
       <FeaturesSection />
+      <CtaSection />
+    </>
+  );
+}
