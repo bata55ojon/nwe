@@ -67,10 +67,10 @@ const names: string[] = [
 
 // Edite os preços aqui (mesma ordem do 1 ao 40, em USD)
 const prices: number[] = [
-  45.0, // 1
-  30.0, // 2
-  35.0, // 3
-  40.0, // 4
+  55.0, // 1
+  75.0, // 2
+  90.0, // 3
+  45.0, // 4
   35.0, // 5
   30.99, // 6
   45.0, // 7
@@ -86,12 +86,12 @@ const prices: number[] = [
   35.0, // 17
   35.0, // 18
   30.0, // 19
-  25.0, // 20
+  35.0, // 20
   40.0, // 21
   35.0, // 22
   25.0, // 23
-  55.0, // 24
-  100.0, // 25
+  45.0, // 24
+  40.0, // 25
   30.0, // 26
   35.0, // 27
   40.0, // 28
@@ -101,12 +101,12 @@ const prices: number[] = [
   35.0, // 32
   40.0, // 33
   45.0, // 34
-  55.0, // 35
+  35.0, // 35
   30.0, // 36
   35.0, // 37
   40.0, // 38
-  50.0, // 39
-  90.0, // 40
+  40.0, // 39
+  35.0, // 40
 ];
 
 const productVideo = (i: number): string =>
@@ -117,7 +117,7 @@ const descriptions: string[] = names.map((_, i) =>
     ? "CLICK HERE TO SEE A LIST OF ALL CP"
     : i === 24 || i === 39
       ? "GROUP VIP FULL VIDEO."
-      : "Full folder.",
+      : "The full folder",
 );
 
 export const products: Product[] = names.map((name, i) => ({
