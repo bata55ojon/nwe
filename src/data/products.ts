@@ -114,10 +114,10 @@ const productVideo = (i: number): string =>
 
 const descriptions: string[] = names.map((_, i) =>
   i === 0
-    ? "CLICK HERE TO SEE A LIST OF ALL ITEMS"
+    ? "CLICK HERE TO SEE A LIST OF ALL CP"
     : i === 24 || i === 39
       ? "GROUP VIP FULL VIDEO."
-      : "A digital collection with organized content and regular updates.",
+      : "Full folder.",
 );
 
 export const products: Product[] = names.map((name, i) => ({
