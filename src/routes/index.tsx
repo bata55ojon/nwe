@@ -76,33 +76,33 @@ function Home() {
           className="absolute inset-0 size-full object-cover opacity-35"
         />
         <div className="bg-hero-glow absolute inset-0" />
-        <div className="relative mx-auto max-w-6xl px-4 py-20 text-center sm:px-6 sm:py-28">
-          <span className="animate-fade-up glass-panel inline-flex items-center rounded-full px-4 py-1.5 text-xs font-semibold tracking-wide text-muted-foreground">
+        <div className="relative mx-auto max-w-6xl px-4 py-10 text-center sm:px-6 sm:py-14">
+          <span className="animate-fade-up glass-panel inline-flex items-center rounded-full px-3.5 py-1 text-xs font-semibold tracking-wide text-muted-foreground">
             {t("heroBadge")}
           </span>
-          <h1 className="animate-fade-up text-gradient-primary mt-6 font-display text-4xl font-extrabold leading-tight sm:text-6xl">
+          <h1 className="animate-fade-up text-gradient-primary mt-3 font-display text-3xl font-extrabold leading-tight sm:text-5xl">
             {t("heroTitle")}
           </h1>
-          <p className="animate-fade-up mx-auto mt-4 max-w-xl text-base text-muted-foreground sm:text-lg">
+          <p className="animate-fade-up mx-auto mt-2 max-w-xl text-sm text-muted-foreground sm:text-base">
             {t("heroSubtitle")}
           </p>
-          <div className="animate-fade-up mt-8 flex justify-center">
-            <Button asChild size="lg" className="h-12 px-8 shadow-glow">
+          <div className="animate-fade-up mt-4 flex justify-center">
+            <Button asChild size="lg" className="h-10 px-6 shadow-glow">
               <Link to="/" hash="collection">
                 {t("viewCollection")}
               </Link>
             </Button>
           </div>
-          <ul className="mt-10 flex flex-wrap justify-center gap-3">
+          <ul className="mt-5 flex flex-wrap justify-center gap-2 sm:gap-3">
             {trust.map((label, index) => {
               const Icon = trustIcons[index];
               if (!Icon) return null;
               return (
                 <li
                   key={label}
-                  className="glass-panel flex items-center gap-2 rounded-full px-4 py-2 text-xs font-medium sm:text-sm"
+                  className="glass-panel flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium"
                 >
-                  <Icon className="size-4 text-primary" />
+                  <Icon className="size-3.5 text-primary" />
                   {label}
                 </li>
               );
@@ -111,20 +111,20 @@ function Home() {
         </div>
       </section>
 
-      <section id="collection" className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-        <div className="text-center">
-          <h2 className="font-display text-2xl font-extrabold sm:text-4xl">
-            {t("ourProducts")}
-          </h2>
-          <p className="mt-2 text-sm text-muted-foreground sm:text-base">
-            {t("ourProductsSub")}
-          </p>
-          <div className="mt-4 flex justify-center">
-            <CountdownTimer seconds={900} label="OFFER ENDS IN" />
+      <section id="collection" className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
+        <div className="flex flex-col items-center justify-between gap-3 text-center sm:flex-row sm:text-left">
+          <div>
+            <h2 className="font-display text-2xl font-extrabold sm:text-3xl">
+              {t("ourProducts")}
+            </h2>
+            <p className="mt-1 text-sm text-muted-foreground">
+              {t("ourProductsSub")}
+            </p>
           </div>
+          <CountdownTimer seconds={900} label="OFFER ENDS IN" />
         </div>
 
-        <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-5">
+        <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-5">
           {topFeaturedProducts.map((p) => (
             <div key={p.id} className="col-span-2">
               <ProductCard product={p} onBuy={buy} />
@@ -146,7 +146,7 @@ function Home() {
           ))}
         </div>
 
-        <p className="mt-10 text-center text-sm text-muted-foreground sm:text-base">
+        <p className="mt-8 text-center text-sm text-muted-foreground sm:text-base">
           {t("searchPrompt")}{" "}
           <a
             href={telegramUrl}
