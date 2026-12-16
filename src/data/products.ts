@@ -131,16 +131,16 @@ export const products: Product[] = names.map((name, i) => ({
 }));
 
 const subProductNames = [
-  "Cvggh",
-  "ggC",
-  "j",
-  "C4",
-  "fj",
-  "kf",
-  "sbian",
-  "hdjoflack",
-  "fkkkst",
-  "AhdLL CjkldkPr",
+  "CP BLACK",
+  "CP 5 HD",
+  "CP 4",
+  "CP 3",
+  "CP 2",
+  "CP 1",
+  "Lesbian CP",
+  "GAY CP",
+  "REAL INCEST",
+  "ALL CP",
 ];
 
 // Subpastas no p1 (índice 0)
