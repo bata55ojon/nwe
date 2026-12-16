@@ -3,6 +3,7 @@ import { useMemo } from "react";
 import { Lock, Zap, Gem } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ProductCard } from "@/components/site/ProductCard";
+import { CountdownTimer } from "@/components/site/CountdownTimer";
 import { useBuy } from "@/components/site/BuyContext";
 import { FeaturesSection, CtaSection } from "@/components/site/sections";
 import { useI18n } from "@/i18n";
@@ -118,6 +119,9 @@ function Home() {
           <p className="mt-2 text-sm text-muted-foreground sm:text-base">
             {t("ourProductsSub")}
           </p>
+          <div className="mt-4 flex justify-center">
+            <CountdownTimer seconds={900} label="OFFER ENDS IN" />
+          </div>
         </div>
 
         <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-5">
@@ -156,7 +160,3 @@ function Home() {
       </section>
 
       <FeaturesSection />
-      <CtaSection />
-    </>
-  );
-}
